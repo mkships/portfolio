@@ -71,6 +71,44 @@ phases:
             title: "Readiness check: read the repo’s first script, 01_llm_call_anthropic.py"
             href: "https://github.com/agenticloops-ai/agentic-ai-engineering/tree/main/01-foundations/01-simple-llm-call"
 
+  - id: "bootdev"
+    name: "Boot.dev: Learn AI Coding"
+    meta: ["13 chapters", "OpenCode", "runs alongside Scrimba and Repo 01"]
+    start: "2026-12-03"
+    end: "2026-12-12"
+    href: "https://www.boot.dev/courses/learn-ai-coding"
+    linkText: "Open the course"
+    outcome: "Understand what a coding agent is made of (models, tools, context, rules, skills, MCP) and direct one well. It shows the agent from the user’s side before the repo has me build one."
+    blocks:
+      - dates: "3–4 Dec"
+        due: "2026-12-04"
+        lessons:
+          - { id: "bd-harness", title: "Chapter 1: Agent Harness" }
+          - { id: "bd-models", title: "Chapter 2: Models and Providers" }
+          - { id: "bd-tools", title: "Chapter 3: Tools" }
+      - dates: "5–6 Dec"
+        due: "2026-12-06"
+        lessons:
+          - { id: "bd-prompting", title: "Chapter 4: Prompting" }
+          - { id: "bd-agents", title: "Chapter 5: Agents" }
+          - { id: "bd-context", title: "Chapter 6: Context" }
+      - dates: "7–8 Dec"
+        due: "2026-12-08"
+        lessons:
+          - { id: "bd-rules", title: "Chapter 7: Rules" }
+          - { id: "bd-feedback", title: "Chapter 8: Feedback Loops" }
+          - { id: "bd-skills", title: "Chapter 9: Skills" }
+      - dates: "9–10 Dec"
+        due: "2026-12-10"
+        lessons:
+          - { id: "bd-mcp", title: "Chapter 10: MCP" }
+          - { id: "bd-computer-use", title: "Chapter 11: Computer Use" }
+      - dates: "11–12 Dec"
+        due: "2026-12-12"
+        lessons:
+          - { id: "bd-plugins", title: "Chapter 12: Plugins" }
+          - { id: "bd-practices", title: "Chapter 13: Best Practices" }
+
   - id: "repo1"
     name: "Repo 01: Foundations"
     meta: ["about 6 h", "quick after Scrimba"]
