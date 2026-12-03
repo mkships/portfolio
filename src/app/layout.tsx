@@ -18,7 +18,7 @@ const plusJakartaSans = localFont({
 const title = 'Manohar Kanapaka | Product guy, now building with AI'
 const description = 'I’m Manohar Kanapaka. I’ve helped scale products to a million users. Now I’m building my own and sharing what I learn along the way.'
 const socialImage = {
-  url: '/images/social/home.jpg',
+  url: '/images/social/share.jpg',
   width: 1200,
   height: 630,
   alt: 'Manohar Kanapaka: I helped scale products to 1M+ users. Now I’m building my own. Alongside a portrait of Manohar.',
