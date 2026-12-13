@@ -5,7 +5,6 @@ import { v } from 'convex/values'
 export default defineSchema({
   progress: defineTable({
     itemId: v.string(),
-    doneOn: v.string(),
   }).index('by_item', ['itemId']),
 
   notes: defineTable({
@@ -18,7 +17,7 @@ export default defineSchema({
     itemId: v.string(),
     text: v.string(),
     answer: v.optional(v.string()),
-    resolvedOn: v.optional(v.string()),
+    resolved: v.optional(v.boolean()),
     createdAt: v.number(),
     updatedAt: v.number(),
   }).index('by_item', ['itemId']),

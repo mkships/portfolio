@@ -59,12 +59,13 @@ export interface Question {
   itemId: string
   text: string
   answer?: string
-  resolvedOn?: string
+  resolved: boolean
   createdAt: number
 }
 
 export interface PathState {
-  done: Record<string, string>
+  // Ticked lessons. Only the tick is kept, not the day it was made.
+  done: Record<string, boolean>
   notes: Record<string, { body: string; updatedAt: number }>
   questions: Question[]
   updatedAt: number | null

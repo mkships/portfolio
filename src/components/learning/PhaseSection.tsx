@@ -31,10 +31,9 @@ function LessonRow({
   expanded: boolean
   onToggleNotes: () => void
 }) {
-  const doneOn = state.done[lesson.id]
-  const isDone = Boolean(doneOn)
+  const isDone = Boolean(state.done[lesson.id])
   const note = state.notes[lesson.id]?.body ?? ''
-  const openQuestions = questions.filter(question => !question.resolvedOn).length
+  const openQuestions = questions.filter(question => !question.resolved).length
   const hasContent = note !== '' || questions.length > 0
 
   const title = (
@@ -43,7 +42,6 @@ function LessonRow({
       {lesson.project && <span className="lp-tag is-project">Project</span>}
       {lesson.optional && <span className="lp-tag">Optional</span>}
       {lesson.cut && <span className="lp-tag">Cut first</span>}
-      {actions && isDone && /^\d{4}-/.test(doneOn) && <span className="lp-done-on">done {shortDate(doneOn)}</span>}
       {lesson.detail && <span className="lp-detail">{lesson.detail}</span>}
     </span>
   )
@@ -109,7 +107,7 @@ function LessonRow({
       </div>
 
       {expanded && (
-        <LessonNotes lesson={lesson} note={note} questions={questions} actions={actions} showDates={actions !== null} />
+        <LessonNotes lesson={lesson} note={note} questions={questions} actions={actions} />
       )}
     </li>
   )

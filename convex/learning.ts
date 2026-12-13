@@ -9,7 +9,6 @@ const maxNote = 20000
 const maxQuestion = 600
 const maxAnswer = 4000
 const itemIdPattern = /^[a-z0-9][a-z0-9-]{0,63}$/
-const datePattern = /^\d{4}-\d{2}-\d{2}$/
 
 function sameText(a: string, b: string) {
   let difference = a.length ^ b.length
@@ -33,10 +32,6 @@ function checkItem(itemId: string) {
   if (!itemIdPattern.test(itemId)) throw new ConvexError('Unknown lesson.')
 }
 
-function checkDate(date: string) {
-  if (!datePattern.test(date)) throw new ConvexError('Dates must be YYYY-MM-DD.')
-}
-
 export const state = query({
   args: {},
   handler: async ctx => {
@@ -46,8 +41,8 @@ export const state = query({
       ctx.db.query('questions').take(maxRows),
     ])
 
-    const done: Record<string, string> = {}
-    for (const row of progress) done[row.itemId] = row.doneOn
+    const done: Record<string, boolean> = {}
+    for (const row of progress) done[row.itemId] = true
 
     const noteMap: Record<string, { body: string; updatedAt: number }> = {}
     for (const row of notes) noteMap[row.itemId] = { body: row.body, updatedAt: row.updatedAt }
@@ -68,7 +63,7 @@ export const state = query({
           itemId: row.itemId,
           text: row.text,
           answer: row.answer,
-          resolvedOn: row.resolvedOn,
+          resolved: row.resolved === true,
           createdAt: row.createdAt,
         })),
       updatedAt: stamps.length > 0 ? Math.max(...stamps) : null,
@@ -85,11 +80,11 @@ export const verifyKey = mutation({
 })
 
 export const setDone = mutation({
-  args: { key: v.string(), itemId: v.string(), done: v.boolean(), on: v.string() },
+  // `on` is ignored. It is still accepted so a page loaded before the finish date was dropped can save.
+  args: { key: v.string(), itemId: v.string(), done: v.boolean(), on: v.optional(v.string()) },
   handler: async (ctx, args) => {
     requireOwner(args.key)
     checkItem(args.itemId)
-    checkDate(args.on)
 
     const rows = await ctx.db
       .query('progress')
@@ -100,7 +95,7 @@ export const setDone = mutation({
       for (const row of rows) await ctx.db.delete(row._id)
       return
     }
-    if (rows.length === 0) await ctx.db.insert('progress', { itemId: args.itemId, doneOn: args.on })
+    if (rows.length === 0) await ctx.db.insert('progress', { itemId: args.itemId })
   },
 })
 
@@ -142,16 +137,16 @@ export const addQuestion = mutation({
 })
 
 export const resolveQuestion = mutation({
+  // `on` is ignored, as in setDone.
   args: {
     key: v.string(),
     id: v.id('questions'),
     resolved: v.boolean(),
     answer: v.optional(v.string()),
-    on: v.string(),
+    on: v.optional(v.string()),
   },
   handler: async (ctx, args) => {
     requireOwner(args.key)
-    checkDate(args.on)
     const answer = args.answer?.trim()
     if (answer && answer.length > maxAnswer) throw new ConvexError(`Answers are limited to ${maxAnswer} characters.`)
 
@@ -159,7 +154,7 @@ export const resolveQuestion = mutation({
     if (!row) throw new ConvexError('That question no longer exists.')
 
     await ctx.db.patch(args.id, {
-      resolvedOn: args.resolved ? args.on : undefined,
+      resolved: args.resolved ? true : undefined,
       answer: args.resolved ? answer || undefined : undefined,
       updatedAt: Date.now(),
     })

@@ -161,7 +161,7 @@ export function getTrack(id: string) {
 
 // Lessons ticked so far, read on the server from the public Convex query. Returns null when
 // the backend is not configured or cannot be reached, and callers then show no numbers.
-export async function getDoneLessons(): Promise<Record<string, string> | null> {
+export async function getDoneLessons(): Promise<Record<string, boolean> | null> {
   const url = process.env.NEXT_PUBLIC_CONVEX_URL
   if (!url) return null
   try {
@@ -175,7 +175,7 @@ export async function getDoneLessons(): Promise<Record<string, string> | null> {
     if (!response.ok) return null
     const result = await response.json()
     const done = result?.value?.done
-    return done && typeof done === 'object' ? (done as Record<string, string>) : null
+    return done && typeof done === 'object' ? (done as Record<string, boolean>) : null
   } catch {
     return null
   }
