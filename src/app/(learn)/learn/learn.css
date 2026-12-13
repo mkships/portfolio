@@ -234,7 +234,6 @@ label.lp-tick { cursor: pointer; }
 .lp-detail { display: block; font-family: var(--lp-mono); font-size: 0.76rem; color: var(--lp-muted); }
 .lp-tag { display: inline-block; margin-left: 0.4rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--lp-muted); border: 1px solid var(--lp-line); border-radius: var(--lp-chip-radius); padding: 0 0.45rem; white-space: nowrap; }
 .lp-tag.is-project { color: var(--lp-accent); border-color: var(--lp-accent); }
-.lp-done-on { margin-left: 0.5rem; font-family: var(--lp-mono); font-size: 0.74rem; color: var(--lp-muted); white-space: nowrap; }
 .lp-tools { display: flex; flex: none; align-items: center; }
 .lp-icon { display: inline-flex; align-items: center; justify-content: center; gap: 0.2rem; min-width: 2.75rem; height: 2.75rem; padding: 0 0.4rem; border: 0; border-radius: 6px; background: none; color: var(--lp-muted) !important; font-family: var(--lp-mono); font-size: 0.74rem; cursor: pointer; text-decoration: none; }
 .lp-icon:hover { background: var(--lp-accent-soft); color: var(--lp-accent) !important; }

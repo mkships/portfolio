@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Lesson, Question } from '@/lib/learning-plan'
-import { shortDate } from '@/lib/learning-plan'
 import NoteText from './NoteText'
 
 export interface PathActions {
@@ -89,19 +88,11 @@ function NoteEditor({ lesson, note, actions }: { lesson: Lesson; note: string; a
   )
 }
 
-function QuestionItem({
-  question,
-  actions,
-  showDates,
-}: {
-  question: Question
-  actions: PathActions | null
-  showDates: boolean
-}) {
+function QuestionItem({ question, actions }: { question: Question; actions: PathActions | null }) {
   const [answering, setAnswering] = useState(false)
   const [answer, setAnswer] = useState('')
   const [busy, setBusy] = useState(false)
-  const resolved = Boolean(question.resolvedOn)
+  const resolved = question.resolved
 
   async function run(work: () => Promise<boolean>) {
     setBusy(true)
@@ -116,7 +107,7 @@ function QuestionItem({
 
       {resolved && (
         <div className="lp-answer">
-          <p className="lp-hint">Resolved{showDates ? ` ${shortDate(question.resolvedOn as string)}` : ''}</p>
+          <p className="lp-hint">Resolved</p>
           {question.answer && <NoteText text={question.answer} />}
         </div>
       )}
@@ -230,16 +221,14 @@ export default function LessonNotes({
   note,
   questions,
   actions,
-  showDates,
 }: {
   lesson: Lesson
   note: string
   questions: Question[]
   actions: PathActions | null
-  showDates: boolean
 }) {
-  const open = questions.filter(question => !question.resolvedOn)
-  const resolved = questions.filter(question => question.resolvedOn)
+  const open = questions.filter(question => !question.resolved)
+  const resolved = questions.filter(question => question.resolved)
 
   return (
     <div id={`panel-${lesson.id}`} className="lp-panel">
@@ -262,7 +251,7 @@ export default function LessonNotes({
           {questions.length > 0 && (
             <ul className="lp-questions">
               {[...open, ...resolved].map(question => (
-                <QuestionItem key={question.id} question={question} actions={actions} showDates={showDates} />
+                <QuestionItem key={question.id} question={question} actions={actions} />
               ))}
             </ul>
           )}

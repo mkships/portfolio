@@ -77,7 +77,7 @@ function PathView({
 
   const statuses = track.phases.map(phase => phaseStatus(phase, state.done, date, owner))
   const summary = summarize(track, state.done, date)
-  const hasOpenQuestion = (lesson: Lesson) => (questionsByItem[lesson.id] ?? []).some(question => !question.resolvedOn)
+  const hasOpenQuestion = (lesson: Lesson) => (questionsByItem[lesson.id] ?? []).some(question => !question.resolved)
   const hasNote = (lesson: Lesson) => Boolean(state.notes[lesson.id])
 
   const matchers: Record<Filter, (lesson: Lesson) => boolean> = {
@@ -210,7 +210,7 @@ function ConnectedPath({ track }: { track: Track }) {
     const current = store.getQuery(api.learning.state, {})
     if (!current) return
     const done = { ...current.done }
-    if (args.done) done[args.itemId] = done[args.itemId] ?? args.on
+    if (args.done) done[args.itemId] = true
     else delete done[args.itemId]
     store.setQuery(api.learning.state, {}, { ...current, done })
   })
@@ -261,11 +261,11 @@ function ConnectedPath({ track }: { track: Track }) {
   const key = ownerKey
   const actions: PathActions | null = key
     ? {
-        setDone: (itemId, done) => void attempt(() => setDone({ key, itemId, done, on: toISODate(new Date()) })),
+        setDone: (itemId, done) => void attempt(() => setDone({ key, itemId, done })),
         saveNote: (itemId, body) => attempt(() => saveNote({ key, itemId, body })),
         addQuestion: (itemId, text) => attempt(() => addQuestion({ key, itemId, text })),
         resolveQuestion: (id, resolved, answer) =>
-          attempt(() => resolveQuestion({ key, id: id as Id<'questions'>, resolved, answer, on: toISODate(new Date()) })),
+          attempt(() => resolveQuestion({ key, id: id as Id<'questions'>, resolved, answer })),
         deleteQuestion: id => attempt(() => deleteQuestion({ key, id: id as Id<'questions'> })),
       }
     : null

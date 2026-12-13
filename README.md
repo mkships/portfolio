@@ -38,7 +38,7 @@ A track has phases, a phase has blocks, and a block has lessons. A lesson needs 
 
 Never rename a lesson `id` once it is live. Ticks, notes and questions are stored under it, so a renamed lesson loses them. An id used twice, even in two tracks, fails the build, as does a bad date or a link that is not HTTPS.
 
-Ticks, notes and questions live in Convex, not in this repository. The pages show them to everyone and let only the owner change them. To edit, choose “Unlock editing” at the bottom of a track and enter the passphrase once per device. The passphrase is the `LEARNING_OWNER_KEY` environment variable on the Convex deployment and is at least 16 characters.
+Ticks, notes and questions live in Convex, not in this repository. A tick records only that a lesson is done, and a resolved question only that it is resolved; neither stores a date. Whether something is overdue comes from the planned dates and today’s date. The pages show them to everyone and let only the owner change them. To edit, choose “Unlock editing” at the bottom of a track and enter the passphrase once per device. The passphrase is the `LEARNING_OWNER_KEY` environment variable on the Convex deployment and is at least 16 characters.
 
 The site needs one variable, `NEXT_PUBLIC_CONVEX_URL`, locally in `.env.local` and on Vercel. `.env.example` lists the names. Without it the pages render the plans alone.
 
